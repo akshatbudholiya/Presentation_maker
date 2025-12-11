@@ -11,7 +11,6 @@ class ApiResponse<T> {
     this.error,
   });
 
-  /// Success factory - use when API call succeeds
   factory ApiResponse.success(T data, {String? message}) {
     return ApiResponse<T>(
       success: true,
@@ -21,7 +20,6 @@ class ApiResponse<T> {
     );
   }
 
-  /// Failure factory - use when API call fails
   factory ApiResponse.failure(String error) {
     return ApiResponse<T>(
       success: false,
@@ -31,7 +29,6 @@ class ApiResponse<T> {
     );
   }
 
-  /// Generic factory (not used directly for MagicSlides, but reusable)
   factory ApiResponse.fromJson(
     Map<String, dynamic> json,
     T Function(dynamic)? dataParser,
@@ -47,13 +44,6 @@ class ApiResponse<T> {
   }
 }
 
-/// Model for MagicSlides presentation data
-/// Example response:
-/// {
-///   "success": true,
-///   "data": { "url": "https://example.com/generated.pptx" },
-///   "message": "Presentation generated successfully"
-/// }
 class PresentationData {
   final String url;
   final String? filename;

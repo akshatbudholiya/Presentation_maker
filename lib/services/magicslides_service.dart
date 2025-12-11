@@ -6,14 +6,10 @@ import '../models/presentation_request.dart';
 import '../models/api_response.dart';
 
 class MagicSlidesService {
-  /// Generate presentation from topic using MagicSlides API.
-  ///
-  /// Returns [ApiResponse] with [PresentationData] on success.
   Future<ApiResponse<PresentationData>> generatePresentation(
   PresentationRequest request,
 ) async {
   try {
-    // Build request body (unchanged)
     final body = {
       'topic': request.topic,
       'email': AppConstants.magicSlidesEmail,
@@ -51,15 +47,14 @@ class MagicSlidesService {
         );
 
      print('=== MagicSlides RAW RESPONSE ===');
-    print('Status: ${response.statusCode}');
-    print('Body: ${response.body}');
-    print('===============================');
+     print('Status: ${response.statusCode}');
+     print('Body: ${response.body}');
+     print('===============================');
 
     final responseData = jsonDecode(response.body) as Map<String, dynamic>;
 
     final dataJson = (responseData['data'] ?? {}) as Map<String, dynamic>;
     
-    // Check for credits error FIRST
     final innerMessage = dataJson['message']?.toString();
     final innerError = dataJson['error'];
     
@@ -71,27 +66,26 @@ class MagicSlidesService {
       );
     }
 
-    // Try multiple URL field names
     final url = dataJson['url'] ?? 
                 dataJson['pptUrl'] ?? 
                 dataJson['pdfUrl'] ?? 
                 dataJson['downloadUrl'] ??
-                responseData['url']; // sometimes URL is at top level
+                responseData['url'];
 
     final message = responseData['message']?.toString();
 
     if (response.statusCode == 200 && url != null && url.isNotEmpty) {
       final data = PresentationData.fromJson({
         ...dataJson,
-        'url': url, // ensure URL is set
+        'url': url,
       });
-      print('✅ SUCCESS - URL: $url');
+      print('SUCCESS - URL: $url');
       return ApiResponse<PresentationData>.success(
         data,
         message: message ?? 'Presentation generated successfully',
       );
     } else {
-      print('❌ FAILURE - No URL found. Data: $dataJson');
+      print('FAILURE - No URL found. Data: $dataJson');
       return ApiResponse<PresentationData>.failure(
         innerMessage ?? message ?? 'No download URL in response',
       );
@@ -103,13 +97,10 @@ class MagicSlidesService {
   }
 }
 
-  /// Available default templates
   List<String> getDefaultTemplates() => AppConstants.defaultTemplates;
 
-  /// Available editable templates
   List<String> getEditableTemplates() => AppConstants.editableTemplates;
 
-  /// Validate topic
   bool isValidTopic(String topic) {
     final trimmed = topic.trim();
     return trimmed.isNotEmpty && trimmed.length > 2;

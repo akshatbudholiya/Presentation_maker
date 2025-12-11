@@ -1,26 +1,21 @@
 class AppConstants {
-  // Supabase Configuration
   static const String supabaseUrl = 'https://ejycwalxeuelqvoyvriz.supabase.co';
   static const String supabaseAnonKey = 'sb_publishable_2ro0k2DL12Hr6h6y5-g4yA_TyVf7nmk';
 
-  // MagicSlides API
   static const String magicSlidesBaseUrl = 'https://api.magicslides.app/public/api';
   static const String magicSlidesAccessId = '18462293-beaa-4f23-8164-a7c6760aa552';
   static const String magicSlidesEmail = 'akshatnarayanb@gmail.com';
   static const String magicSlidesPptEndpoint = '/ppt_from_topic';
 
-  // Default Settings
   static const int defaultSlideCount = 10;
   static const String defaultLanguage = 'en';
   static const String defaultTemplate = 'bullet-point1';
   static const String defaultModel = 'gpt-4';
 
-  // Storage Keys
   static const String userSessionKey = 'user_session';
   static const String themePreferenceKey = 'theme_preference';
   static const String userEmailKey = 'user_email';
 
-  // Supported Templates - Default
   static const List<String> defaultTemplates = [
     'bullet-point1',
     'bullet-point2',
@@ -43,7 +38,6 @@ class AppConstants {
     'verticalCustom1',
   ];
 
-  // Supported Templates - Editable
   static const List<String> editableTemplates = [
     'ed-bullet-point9',
     'ed-bullet-point7',
@@ -59,7 +53,6 @@ class AppConstants {
     'custom Dark 1',
   ];
 
-  // Presentation Audiences
   static const List<String> presentationAudiences = [
     'student',
     'teacher',
@@ -69,7 +62,6 @@ class AppConstants {
     'corporate',
   ];
 
-  // Languages
   static const List<String> languages = [
     'en',
     'es',
@@ -81,13 +73,11 @@ class AppConstants {
     'zh',
   ];
 
-  // AI Models
   static const List<String> aiModels = [
     'gpt-4',
     'gpt-3.5',
   ];
 
-  // Watermark Positions
   static const List<String> watermarkPositions = [
     'TopLeft',
     'TopRight',
@@ -97,7 +87,6 @@ class AppConstants {
   ];
 }
 
-// Error Messages
 class ErrorMessages {
   static const String emptyTopic = 'Please enter a topic';
   static const String networkError = 'Network error. Please check your connection';
@@ -108,7 +97,6 @@ class ErrorMessages {
   static const String unknownError = 'An unknown error occurred';
 }
 
-// Success Messages
 class SuccessMessages {
   static const String loginSuccess = 'Login successful!';
   static const String signupSuccess = 'Account created successfully!';

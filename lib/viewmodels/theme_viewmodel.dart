@@ -11,14 +11,12 @@ class ThemeViewModel extends ChangeNotifier {
     _loadThemePreference();
   }
 
-  /// Load theme preference from SharedPreferences
   Future<void> _loadThemePreference() async {
     final prefs = await SharedPreferences.getInstance();
     _isDarkMode = prefs.getBool(AppConstants.themePreferenceKey) ?? false;
     notifyListeners();
   }
 
-  /// Toggle theme
   Future<void> toggleTheme() async {
     _isDarkMode = !_isDarkMode;
     final prefs = await SharedPreferences.getInstance();
@@ -26,7 +24,6 @@ class ThemeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Set theme
   Future<void> setTheme(bool isDark) async {
     _isDarkMode = isDark;
     final prefs = await SharedPreferences.getInstance();

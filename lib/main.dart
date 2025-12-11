@@ -10,7 +10,7 @@ import 'views/auth/signup_screen.dart';
 import 'views/home_screen.dart';
 import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/theme_viewmodel.dart';
-import 'viewmodels/presentation_viewmodel.dart'; // <-- import
+import 'viewmodels/presentation_viewmodel.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthViewModel()),
         ChangeNotifierProvider(create: (_) => ThemeViewModel()),
-        ChangeNotifierProvider(create: (_) => PresentationViewModel()), // <-- add this
+        ChangeNotifierProvider(create: (_) => PresentationViewModel()),
       ],
       child: Consumer<ThemeViewModel>(
         builder: (context, themeViewModel, _) {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Light Theme Colors
   static const Color lightPrimary = Color(0xFF6366F1); // Indigo
   static const Color lightSecondary = Color(0xFF8B5CF6); // Purple
   static const Color lightBackground = Color(0xFFFAFAFA);
@@ -11,7 +10,6 @@ class AppTheme {
   static const Color lightTextPrimary = Color(0xFF1F2937);
   static const Color lightTextSecondary = Color(0xFF6B7280);
 
-  // Dark Theme Colors
   static const Color darkPrimary = Color(0xFF818CF8); // Light Indigo
   static const Color darkSecondary = Color(0xFFA78BFA); // Light Purple
   static const Color darkBackground = Color(0xFF0F172A);
@@ -20,7 +18,6 @@ class AppTheme {
   static const Color darkTextPrimary = Color(0xFFF1F5F9);
   static const Color darkTextSecondary = Color(0xFFCBD5E1);
 
-  // Light Theme
   static final ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
@@ -112,7 +109,6 @@ class AppTheme {
     ),
   );
 
-  // Dark Theme
   static final ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,

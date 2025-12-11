@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String _model = AppConstants.defaultModel;
   String _presentationFor = 'student';
   final bool _showAdvanced = false;
-  String _templateMode = 'default'; // 'default' or 'editable'
+  String _templateMode = 'default';
 
   @override
   void initState() {

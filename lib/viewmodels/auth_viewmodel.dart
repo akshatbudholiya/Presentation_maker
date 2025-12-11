@@ -10,7 +10,6 @@ class AuthViewModel extends ChangeNotifier {
   String? _error;
   bool _isAuthenticated = false;
 
-  // Getters
   UserModel? get currentUser => _currentUser;
   bool get isLoading => _isLoading;
   String? get error => _error;
@@ -20,7 +19,6 @@ class AuthViewModel extends ChangeNotifier {
     _checkAuthStatus();
   }
 
-  /// Check if user is already authenticated
   Future<void> _checkAuthStatus() async {
     _isAuthenticated = await _authService.isAuthenticated();
     if (_isAuthenticated) {
@@ -29,7 +27,6 @@ class AuthViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Sign up
   Future<bool> signUp({
     required String email,
     required String password,
@@ -58,7 +55,6 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
-  /// Login
   Future<bool> login({
     required String email,
     required String password,
@@ -85,7 +81,6 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
-  /// Logout
   Future<bool> logout() async {
     _isLoading = true;
     _error = null;
@@ -106,7 +101,6 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
-  /// Clear error
   void clearError() {
     _error = null;
     notifyListeners();

@@ -6,7 +6,6 @@ import '../config/constants.dart';
 class AuthService {
   final SupabaseClient _supabase = Supabase.instance.client;
 
-  /// Get current user
   UserModel? getCurrentUser() {
     final session = _supabase.auth.currentSession;
     if (session == null) return null;
@@ -19,7 +18,6 @@ class AuthService {
     );
   }
 
-  /// Sign up with email and password
   Future<UserModel> signUp({
     required String email,
     required String password,
@@ -53,7 +51,6 @@ class AuthService {
     }
   }
 
-  /// Login with email and password
   Future<UserModel> login({
     required String email,
     required String password,
@@ -83,7 +80,6 @@ class AuthService {
     }
   }
 
-  /// Logout
   Future<void> logout() async {
     try {
       await _supabase.auth.signOut();
@@ -95,26 +91,22 @@ class AuthService {
     }
   }
 
-  /// Save user session to SharedPreferences
   Future<void> _saveUserSession(String email) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(AppConstants.userSessionKey, true);
     await prefs.setString(AppConstants.userEmailKey, email);
   }
 
-  /// Check if user is authenticated
   Future<bool> isAuthenticated() async {
     final session = _supabase.auth.currentSession;
     return session != null;
   }
 
-  /// Get user email from SharedPreferences
   Future<String?> getSavedEmail() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(AppConstants.userEmailKey);
   }
 
-  /// Verify email (if needed)
   Future<void> verifyEmail(String token) async {
     try {
       await _supabase.auth.verifyOTP(

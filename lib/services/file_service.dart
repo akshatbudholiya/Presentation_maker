@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 import 'dart:io';
 
 class FileService {
-  /// Request storage permission
   Future<bool> requestStoragePermission() async {
     if (Platform.isAndroid) {
       final status = await Permission.storage.request();
@@ -13,7 +12,6 @@ class FileService {
     return true;
   }
 
-  /// Check if storage permission is granted
   Future<bool> hasStoragePermission() async {
     if (Platform.isAndroid) {
       final status = await Permission.storage.status;
@@ -22,19 +20,16 @@ class FileService {
     return true;
   }
 
-  /// Download file from URL
   Future<String> downloadFile({
     required String url,
     required String filename,
   }) async {
     try {
-      // Request permission
       final hasPermission = await requestStoragePermission();
       if (!hasPermission) {
         throw Exception('Storage permission denied');
       }
 
-      // Get download directory
       final Directory? downloadsDir = await getDownloadsDirectory();
       if (downloadsDir == null) {
         throw Exception('Downloads directory not available');
@@ -42,7 +37,6 @@ class FileService {
 
       final filePath = '${downloadsDir.path}/$filename';
 
-      // Download file
       final response = await http.get(Uri.parse(url)).timeout(
         const Duration(seconds: 120),
         onTimeout: () => throw Exception('Download timeout'),
@@ -52,7 +46,6 @@ class FileService {
         throw Exception('Download failed: ${response.statusCode}');
       }
 
-      // Save file
       final file = File(filePath);
       await file.writeAsBytes(response.bodyBytes);
 
@@ -62,7 +55,6 @@ class FileService {
     }
   }
 
-  /// Get file from URL as bytes
   Future<List<int>> getFileBytes(String url) async {
     try {
       final response = await http.get(Uri.parse(url)).timeout(
@@ -80,7 +72,6 @@ class FileService {
     }
   }
 
-  /// Generate filename from topic
   String generateFilename(String topic) {
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     final cleanTopic = topic
@@ -91,7 +82,6 @@ class FileService {
     return '${cleanTopic}_$timestamp.pptx';
   }
 
-  /// Delete file
   Future<void> deleteFile(String filePath) async {
     try {
       final file = File(filePath);

@@ -15,20 +15,17 @@ class PresentationViewModel extends ChangeNotifier {
   double _generationProgress = 0.0;
   String? _localFilePath;
 
-  // Getters
   bool get isLoading => _isLoading;
   String? get error => _error;
   PresentationData? get generatedPresentation => _generatedPresentation;
   double get generationProgress => _generationProgress;
   String? get localFilePath => _localFilePath;
 
-  // Convenience getter for PDF URL
   String? get pdfUrl => _generatedPresentation?.url;
 
   List<String> get defaultTemplates => _magicSlidesService.getDefaultTemplates();
   List<String> get editableTemplates => _magicSlidesService.getEditableTemplates();
 
-  /// Generate presentation
   Future<bool> generatePresentation(PresentationRequest request) async {
     if (!_magicSlidesService.isValidTopic(request.topic)) {
       _error = ErrorMessages.emptyTopic;
@@ -43,11 +40,9 @@ class PresentationViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // Simulate progress
       _generationProgress = 0.2;
       notifyListeners();
 
-      // Make API call
       final ApiResponse<PresentationData> response =
           await _magicSlidesService.generatePresentation(request);
       _generationProgress = 0.6;
@@ -73,7 +68,6 @@ class PresentationViewModel extends ChangeNotifier {
     }
   }
 
-  /// Download presentation
   Future<bool> downloadPresentation(String topic) async {
     if (_generatedPresentation == null) {
       _error = 'No presentation to download';
@@ -104,7 +98,6 @@ class PresentationViewModel extends ChangeNotifier {
     }
   }
 
-  /// Clear current presentation
   void clearPresentation() {
     _generatedPresentation = null;
     _localFilePath = null;
@@ -113,7 +106,6 @@ class PresentationViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Clear error
   void clearError() {
     _error = null;
     notifyListeners();
